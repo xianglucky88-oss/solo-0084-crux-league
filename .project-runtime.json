@@ -1,0 +1,52 @@
+{
+  "project_shape": "frontend",
+  "language": "JavaScript ES modules",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "schedule",
+      "command": "npm run demo -- schedule"
+    },
+    {
+      "workflow_id": "routes",
+      "command": "npm run demo -- routes"
+    },
+    {
+      "workflow_id": "reach",
+      "command": "npm run demo -- reach"
+    },
+    {
+      "workflow_id": "grip",
+      "command": "npm run demo -- grip"
+    },
+    {
+      "workflow_id": "rest",
+      "command": "npm run demo -- rest"
+    },
+    {
+      "workflow_id": "zone",
+      "command": "npm run demo -- zone"
+    },
+    {
+      "workflow_id": "top",
+      "command": "npm run demo -- top"
+    },
+    {
+      "workflow_id": "ranking",
+      "command": "npm run demo -- ranking"
+    },
+    {
+      "workflow_id": "records",
+      "command": "npm run demo -- records"
+    },
+    {
+      "workflow_id": "finish",
+      "command": "npm run demo -- finish"
+    }
+  ]
+}

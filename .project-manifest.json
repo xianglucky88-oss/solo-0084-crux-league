@@ -1,0 +1,321 @@
+{
+  "name": "solo-0084-crux-league",
+  "project_shape": "frontend",
+  "workflows": [
+    {
+      "id": "schedule",
+      "name": "回合排程",
+      "entry": "ui/app.js",
+      "steps": [
+        "开赛后按岩壁和轮次查看当前选手",
+        "12 次尝试，起手按轮次交替"
+      ],
+      "success": "12 次尝试，起手按轮次交替",
+      "failure": "赛事结束后禁止推进",
+      "verification": "npm run demo -- schedule",
+      "module_ids": [
+        "turns",
+        "walls",
+        "match"
+      ]
+    },
+    {
+      "id": "routes",
+      "name": "岩壁连边",
+      "entry": "ui/app.js",
+      "steps": [
+        "查看当前岩壁的连线",
+        "示例首壁有七条合法向上连边"
+      ],
+      "success": "示例首壁有七条合法向上连边",
+      "failure": "向下或过远的岩点不连线",
+      "verification": "npm run demo -- routes",
+      "module_ids": [
+        "walls",
+        "route-map",
+        "reach",
+        "wall-map"
+      ]
+    },
+    {
+      "id": "reach",
+      "name": "动作可达",
+      "entry": "ui/app.js",
+      "steps": [
+        "开赛后查看可攀岩点",
+        "起点可选 P1、P2"
+      ],
+      "success": "起点可选 P1、P2",
+      "failure": "跳到不可达点被拒绝",
+      "verification": "npm run demo -- reach",
+      "module_ids": [
+        "movement",
+        "reach",
+        "match",
+        "move-buttons"
+      ]
+    },
+    {
+      "id": "grip",
+      "name": "握力消耗",
+      "entry": "ui/app.js",
+      "steps": [
+        "先抓 P2 再抓 P4",
+        "握力剩余八格"
+      ],
+      "success": "握力剩余八格",
+      "failure": "握力不足时不写入动作",
+      "verification": "npm run demo -- grip",
+      "module_ids": [
+        "load",
+        "attempt",
+        "movement",
+        "grip-meter"
+      ]
+    },
+    {
+      "id": "rest",
+      "name": "岩点恢复",
+      "entry": "ui/app.js",
+      "steps": [
+        "到达首壁 P1 后点击休息",
+        "恢复到十二格"
+      ],
+      "success": "恢复到十二格",
+      "failure": "同一岩点不能重复休息",
+      "verification": "npm run demo -- rest",
+      "module_ids": [
+        "recovery",
+        "attempt",
+        "holds",
+        "match"
+      ]
+    },
+    {
+      "id": "zone",
+      "name": "区点交分",
+      "entry": "ui/app.js",
+      "steps": [
+        "爬过首壁 P4 后下墙",
+        "已取区点的成绩进入榜单"
+      ],
+      "success": "已取区点的成绩进入榜单",
+      "failure": "拿区后下墙不会记登顶",
+      "verification": "npm run demo -- zone",
+      "module_ids": [
+        "marks",
+        "match",
+        "path-summary",
+        "attempt-history"
+      ]
+    },
+    {
+      "id": "top",
+      "name": "登顶结算",
+      "entry": "ui/app.js",
+      "steps": [
+        "经 P2、P4、P5 到达首壁 P6",
+        "记登顶并轮换选手"
+      ],
+      "success": "记登顶并轮换选手",
+      "failure": "结束的尝试不能继续动作",
+      "verification": "npm run demo -- top",
+      "module_ids": [
+        "movement",
+        "marks",
+        "match",
+        "turns"
+      ]
+    },
+    {
+      "id": "ranking",
+      "name": "排行榜",
+      "entry": "ui/app.js",
+      "steps": [
+        "两人提交不同结果后查看排名",
+        "登顶更多的选手领先"
+      ],
+      "success": "登顶更多的选手领先",
+      "failure": "顶区成绩相同时按尝试成本比较",
+      "verification": "npm run demo -- ranking",
+      "module_ids": [
+        "ranking",
+        "tally",
+        "marks",
+        "score-table"
+      ]
+    },
+    {
+      "id": "records",
+      "name": "赛况与复盘",
+      "entry": "ui/app.js",
+      "steps": [
+        "下载记录并重新导入或开启逐步复盘",
+        "导入还原当前状态且复盘可停在第一步"
+      ],
+      "success": "导入还原当前状态且复盘可停在第一步",
+      "failure": "拒绝不支持的记录格式",
+      "verification": "npm run demo -- records",
+      "module_ids": [
+        "record",
+        "replay",
+        "replay-frame",
+        "record-files"
+      ]
+    },
+    {
+      "id": "finish",
+      "name": "赛末状态",
+      "entry": "ui/app.js",
+      "steps": [
+        "两人完成所有尝试后打开榜单",
+        "赛事结束并保留最终排名"
+      ],
+      "success": "赛事结束并保留最终排名",
+      "failure": "拒绝终场后的动作",
+      "verification": "npm run demo -- finish",
+      "module_ids": [
+        "turns",
+        "match",
+        "in-play",
+        "ranking"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "attempt",
+      "path": "domain/attempt.js"
+    },
+    {
+      "id": "holds",
+      "path": "domain/holds.js"
+    },
+    {
+      "id": "in-play",
+      "path": "domain/in-play.js"
+    },
+    {
+      "id": "load",
+      "path": "domain/load.js"
+    },
+    {
+      "id": "marks",
+      "path": "domain/marks.js"
+    },
+    {
+      "id": "match",
+      "path": "domain/match.js"
+    },
+    {
+      "id": "movement",
+      "path": "domain/movement.js"
+    },
+    {
+      "id": "path-summary",
+      "path": "domain/path-summary.js"
+    },
+    {
+      "id": "ranking",
+      "path": "domain/ranking.js"
+    },
+    {
+      "id": "reach",
+      "path": "domain/reach.js"
+    },
+    {
+      "id": "record",
+      "path": "domain/record.js"
+    },
+    {
+      "id": "recovery",
+      "path": "domain/recovery.js"
+    },
+    {
+      "id": "replay-frame",
+      "path": "domain/replay-frame.js"
+    },
+    {
+      "id": "replay",
+      "path": "domain/replay.js"
+    },
+    {
+      "id": "route-map",
+      "path": "domain/route-map.js"
+    },
+    {
+      "id": "tally",
+      "path": "domain/tally.js"
+    },
+    {
+      "id": "turns",
+      "path": "domain/turns.js"
+    },
+    {
+      "id": "walls",
+      "path": "domain/walls.js"
+    },
+    {
+      "id": "app",
+      "path": "ui/app.js"
+    },
+    {
+      "id": "attempt-history",
+      "path": "ui/attempt-history.js"
+    },
+    {
+      "id": "dom",
+      "path": "ui/dom.js"
+    },
+    {
+      "id": "download",
+      "path": "ui/download.js"
+    },
+    {
+      "id": "grip-meter",
+      "path": "ui/grip-meter.js"
+    },
+    {
+      "id": "move-buttons",
+      "path": "ui/move-buttons.js"
+    },
+    {
+      "id": "notice",
+      "path": "ui/notice.js"
+    },
+    {
+      "id": "record-files",
+      "path": "ui/record-files.js"
+    },
+    {
+      "id": "replay-panel",
+      "path": "ui/replay-panel.js"
+    },
+    {
+      "id": "score-table",
+      "path": "ui/score-table.js"
+    },
+    {
+      "id": "svg-node",
+      "path": "ui/svg-node.js"
+    },
+    {
+      "id": "wall-map",
+      "path": "ui/wall-map.js"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "回合排程",
+      "岩壁连边",
+      "动作可达",
+      "握力消耗",
+      "岩点恢复",
+      "区点交分",
+      "登顶结算",
+      "排行榜",
+      "赛况与复盘",
+      "赛末状态"
+    ]
+  }
+}
