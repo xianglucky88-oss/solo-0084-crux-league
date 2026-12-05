@@ -9,6 +9,7 @@ import { connections } from '../domain/route-map.js';
 import { attemptRows } from '../domain/tally.js';
 import { currentView } from '../domain/in-play.js';
 import { replayFrame } from '../domain/replay-frame.js';
+import { footCheck } from './foot-check.js';
 
 function step(match, ...ids) { return ids.reduce((state, target) => play(state, { kind: 'move', target }), match); }
 const cases = {
@@ -22,6 +23,7 @@ const cases = {
   ranking() { const state = step(play(openMatch(), { kind:'drop' }), 'P2', 'P4', 'P5', 'P6'); const scores = standings(state.marks); assert.equal(scores[0].athlete, 1); assert.equal(scores[0].top, 1); return scores; },
   records() { const state = step(openMatch(), 'P1', 'P4'); assert.deepEqual(restore(serialize(state)), state); assert.equal(replayFrame(state,1).attempt.at,'P1'); assert.throws(() => restore('{"format":"bad"}')); return state.events.length; },
   finish() { let state = openMatch(); for (let i = 0; i < scheduleLength; i++) state = play(state, { kind: 'drop' }); assert.equal(state.state, 'finished'); assert.throws(() => play(state, { kind: 'drop' })); return standings(state.marks).map(row => row.rank); },
+  foot() { return footCheck(); },
 };
 const id = process.argv[2];
 if (id && !(id in cases)) throw new Error('未知演示场景。');

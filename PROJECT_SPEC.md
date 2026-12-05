@@ -24,6 +24,7 @@
 | 排行榜 | 两人提交不同结果后查看排名 | 登顶更多的选手领先 | 顶区成绩相同时按尝试成本比较 | `npm run demo -- ranking` |
 | 赛况与复盘 | 下载记录并重新导入或开启逐步复盘 | 导入还原当前状态且复盘可停在第一步 | 拒绝不支持的记录格式 | `npm run demo -- records` |
 | 赛末状态 | 两人完成所有尝试后打开榜单 | 赛事结束并保留最终排名 | 拒绝终场后的动作 | `npm run demo -- finish` |
+| 脚点练习 | 在练习墙 H0=(0,2) 踩上向右借力脚点 F0=(-0.8,0.7) 后选点 | R1=(2,4) 耗力 3→2，L1=(-2,4) 维持 3，R2=(3.2,3.2) 由不可达变可达 | 抓 R2 后 F0 撑不住，R3=(6.5,4.4) 仍不可达；踩抬脚不改握力/区点/顶点 | `npm run demo -- foot` |
 
 ## 源码职责
 
@@ -41,7 +42,8 @@
 | 排行榜 | `domain/ranking.js`、`domain/tally.js`、`domain/marks.js`、`ui/score-table.js` |
 | 赛况与复盘 | `domain/record.js`、`domain/replay.js`、`domain/replay-frame.js`、`ui/record-files.js` |
 | 赛末状态 | `domain/turns.js`、`domain/match.js`、`domain/in-play.js`、`domain/ranking.js` |
+| 脚点站姿与方向借力 | `domain/footwork.js`、`domain/reach.js`、`domain/load.js`、`domain/movement.js`、`domain/attempt.js`、`domain/practice-wall.js`、`domain/practice.js`、`domain/practice-record.js`、`ui/foot-controls.js`、`ui/wall-map.js`、`ui/move-buttons.js`、`ui/app.js` |
 
 ## 验证范围
 
-本地演示使用与浏览器入口相同的领域模块和内置素材，检查结果和边界。专用测试套件留待后续开发。
+本地演示使用与浏览器入口相同的领域模块和内置素材，检查结果和边界。`npm run demo -- foot` 与 `npm run foot` 用题目给定的练习墙坐标断言脚点方向借力、站姿失效、提示与扣力一致、存档重放和比赛兼容性；`npm test` 运行 `test/` 下的 `node:test` 套件，其中 `ui-smoke.test.js` 以最小 DOM 桩加载真实 `ui/app.js` 走通练习墙点击接线。

@@ -31,3 +31,13 @@ th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
 #attempts { max-height: 13rem; overflow: auto; padding-left: 1.55rem; }
 @media (max-width: 760px) { .arena { grid-template-columns: 1fr; } }
 [hidden] { display: none !important; }
+.mode-switch { margin-bottom: .7rem; }
+.mode-switch button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--base)); }
+.stance-line { min-height: 1.3rem; margin: -.2rem 0 .7rem; font-size: .88rem; color: #cfe4ff; }
+#foot-controls { margin-top: .2rem; }
+#foot-controls .foot-off { color: var(--text); opacity: .72; font-size: .85rem; }
+#foot-controls .foot-active { border-color: #ffd166; color: #ffd166; }
+#moves button.move-assisted { border-color: #7fb2ff; }
+#wall polygon.foot-hold { cursor: pointer; }
+#wall polygon.foot-hold[tabindex] { outline: none; }
+#wall text.hold-label { font-size: 12px; pointer-events: none; }

@@ -180,6 +180,35 @@
         "in-play",
         "ranking"
       ]
+    },
+    {
+      "id": "foot",
+      "name": "脚点练习与方向借力",
+      "entry": "ui/app.js",
+      "steps": [
+        "在练习墙 H0=(0,2) 踩上向右借力脚点 F0=(-0.8,0.7)",
+        "右侧 R1=(2,4) 耗力下降，左侧 L1=(-2,4) 维持原耗力，R2=(3.2,3.2) 变为可达",
+        "抓到 R2 后原脚点撑不住，R3=(6.5,4.4) 按无支撑不可达",
+        "踩稳后存档重开复现同一站姿与可执行动作"
+      ],
+      "success": "提示、实际动作与扣力一致；未启用脚点的比赛仍走原规则",
+      "failure": "方向借力波及另一侧、抓新点后仍借旧脚点、踩抬脚增减握力或成绩",
+      "verification": "npm run demo -- foot",
+      "module_ids": [
+        "footwork",
+        "practice-wall",
+        "practice",
+        "practice-record",
+        "reach",
+        "load",
+        "movement",
+        "attempt",
+        "record",
+        "foot-controls",
+        "wall-map",
+        "move-buttons",
+        "app"
+      ]
     }
   ],
   "modules": [
@@ -256,8 +285,28 @@
       "path": "domain/walls.js"
     },
     {
+      "id": "footwork",
+      "path": "domain/footwork.js"
+    },
+    {
+      "id": "practice-wall",
+      "path": "domain/practice-wall.js"
+    },
+    {
+      "id": "practice",
+      "path": "domain/practice.js"
+    },
+    {
+      "id": "practice-record",
+      "path": "domain/practice-record.js"
+    },
+    {
       "id": "app",
       "path": "ui/app.js"
+    },
+    {
+      "id": "foot-controls",
+      "path": "ui/foot-controls.js"
     },
     {
       "id": "attempt-history",

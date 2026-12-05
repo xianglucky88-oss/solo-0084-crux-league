@@ -3,6 +3,7 @@ import { turn } from './turns.js';
 import { move } from './movement.js';
 import { rest } from './recovery.js';
 import { recordMark } from './marks.js';
+import { stepFoot, liftFoot } from './footwork.js';
 
 export function openMatch() {
   return { index: 0, attempt: startAttempt(turn(0).wall, 1), marks: [], events: [], state: 'ongoing' };
@@ -21,10 +22,14 @@ export function play(match, action) {
   const current = turn(match.index);
   let attempt;
   if (action.kind === 'move') attempt = move(current.wall, match.attempt, action.target);
+  else if (action.kind === 'foot') attempt = stepFoot(current.wall, match.attempt, action.target);
+  else if (action.kind === 'unfoot') attempt = liftFoot(match.attempt);
   else if (action.kind === 'rest') attempt = rest(current.wall, match.attempt);
   else if (action.kind === 'drop') attempt = { ...match.attempt, state: 'dropped' };
   else throw new Error('未知攀爬动作。');
-  const event = action.kind === 'move' ? { kind: action.kind, target: action.target } : { kind: action.kind };
+  const event = action.kind === 'move' || action.kind === 'foot'
+    ? { kind: action.kind, target: action.target }
+    : { kind: action.kind };
   const recorded = { ...match, attempt, events: [...match.events, event] };
   return attempt.state === 'climbing' ? recorded : nextTurn(recorded, current, attempt);
 }
