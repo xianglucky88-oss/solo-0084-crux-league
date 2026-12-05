@@ -10,6 +10,20 @@
 
 岩点移动只允许向上且不超过可触范围。不同抓握、跨度和岩壁倾斜共同决定握力消耗。有效成绩先比较登顶和区点，再比较首次达成时的尝试次数。
 
+## 双手控制规则（现行赛制，记录格式 `crux-league-2`）
+
+比赛在原有岩点与握力模型上叠加双手控制：
+
+- 尝试状态记录 `hands: { L, R }`，开局双手同握起点（起点标记 `dual`）。每个移动动作必须带 `hand: 'L' | 'R'`；可达性只从该手正在握住的岩点按 `withinReach` 计算（向上、距离 ≤ 3.25），移动后另一只手的位置不变。
+- 岩点数据带 `dual` 标记：只有 `dual: true` 的点允许两只手同时握住；起点与顶点由岩壁工厂强制为 `dual`，顶点否则拒绝建壁。若目标点已是另一只手的当前位置且不允许并握，移动被拒绝且不写入。
+- 一只手首次到达顶点时尝试进入 `topOne`（记录 `topHand`），**不结算、不换人**；另一只手也到达顶点（两手都控制顶点）时状态变为 `topped`，才记录登顶标记并轮换选手。
+- 先触顶的手可以沿岩壁 `returnEdge` 指定的回握边（顶点 → 指定低点，内置三壁均为 `P6 → P5`）向下退回；其余向下移动一律拒绝。退回后状态回到 `climbing`，可再次触顶。
+- `drop` 主动下墙只结算本次已被手控制确认的区点（`zones` 去重列表）；若下墙时仍处于 `topOne`，标记 `oneHandTop` 但 `top: false`。
+- 存档、`restore` 与 `replayFrame` 按记录格式分派引擎：`crux-league-2` 用 `domain/two-hand-match.js`/`replay-v2.js` 重放，任何帧都能重现只触顶一手的时刻；`crux-league-1` 旧记录继续由 `domain/match.js`/`replay.js` 按单手当时规则读回（触顶即 `topped` 并换人）。
+- 规划器 `domain/planner.js` 的 `planDualTop(wall, attempt)` 在 `(双手位置, 剩余握力)` 状态空间上做单位移动 BFS，返回最少有效移动数与可照走步骤；目标只能是两手同顶的 `topped`，`topOne` 不是终点；预算内无解返回 `null`。`planDualTopWithRests` 额外把休息作为零移动代价边，给出含休息的完整脚本，移动计数仍为最小值。
+
+新增/参与模块：`domain/hands.js`（手别与并握约束）、`domain/walls.js`（`dual` 与 `returnEdge` 素材）、`domain/two-hand-attempt.js`、`domain/two-hand-movement.js`、`domain/two-hand-recovery.js`、`domain/two-hand-match.js`、`domain/replay-v2.js`、`domain/two-hand-view.js`、`domain/planner.js`，以及 UI 的 `ui/hand-picker.js`、`ui/plan-panel.js` 与改造后的 `ui/app.js`、`ui/wall-map.js`、`ui/move-buttons.js`。验证脚本为 `tools/verify-two-hands.js`（`npm run verify`），演示场景新增 `hands`、`dual-top`、`retreat`、`zone-two`、`records-v2`、`legacy-read`、`plan`、`plan-fail`。
+
 ## 业务流程
 
 | 流程 | 操作 | 可观察结果 | 边界 | 本地演示 |
@@ -44,4 +58,4 @@
 
 ## 验证范围
 
-本地演示使用与浏览器入口相同的领域模块和内置素材，检查结果和边界。专用测试套件留待后续开发。
+本地演示使用与浏览器入口相同的领域模块和内置素材，检查结果和边界。`npm run demo` 保留十项原有业务演示（单手时代引擎与断言不变），并增加八项双手规则演示；`npm run verify` 运行 `tools/verify-two-hands.js` 的双手规则断言。专用测试套件留待后续开发。

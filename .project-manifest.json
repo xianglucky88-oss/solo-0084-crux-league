@@ -180,6 +180,33 @@
         "in-play",
         "ranking"
       ]
+    },
+    {
+      "id": "two-hand-control",
+      "name": "双手控制登顶",
+      "steps": [
+        "每次移动明确左手或右手，可达性从该手当前握持点计算，另一只手留在原点",
+        "只有允许并握的点可放双手，顶点必须并握，两手同顶才交分换人",
+        "先触顶的手沿墙面指定回握边退回，下墙只结算已确认区点",
+        "存档/继续/复盘重现只触顶一手，旧单手记录按原规则读回",
+        "规划器给出最少有效动作与走法，走不通返回空且不把单手触顶当路线"
+      ],
+      "success": "首壁规范走法十步完成双手并握登顶并轮换；23 组断言全部通过",
+      "failure": "缺手别、从错误手位量距离、非并握点放双手、单手触顶即结算、规划把 topOne 当终点均被拒绝",
+      "verification": "npm run verify",
+      "module_ids": [
+        "walls",
+        "hands",
+        "two-hand-movement",
+        "two-hand-match",
+        "marks",
+        "record",
+        "replay-v2",
+        "replay-frame",
+        "planner",
+        "hand-picker",
+        "plan-panel"
+      ]
     }
   ],
   "modules": [
@@ -302,6 +329,50 @@
     {
       "id": "wall-map",
       "path": "ui/wall-map.js"
+    },
+    {
+      "id": "hands",
+      "path": "domain/hands.js"
+    },
+    {
+      "id": "two-hand-attempt",
+      "path": "domain/two-hand-attempt.js"
+    },
+    {
+      "id": "two-hand-movement",
+      "path": "domain/two-hand-movement.js"
+    },
+    {
+      "id": "two-hand-recovery",
+      "path": "domain/two-hand-recovery.js"
+    },
+    {
+      "id": "two-hand-match",
+      "path": "domain/two-hand-match.js"
+    },
+    {
+      "id": "replay-v2",
+      "path": "domain/replay-v2.js"
+    },
+    {
+      "id": "two-hand-view",
+      "path": "domain/two-hand-view.js"
+    },
+    {
+      "id": "planner",
+      "path": "domain/planner.js"
+    },
+    {
+      "id": "hand-picker",
+      "path": "ui/hand-picker.js"
+    },
+    {
+      "id": "plan-panel",
+      "path": "ui/plan-panel.js"
+    },
+    {
+      "id": "verify-two-hands",
+      "path": "tools/verify-two-hands.js"
     }
   ],
   "complexity": {

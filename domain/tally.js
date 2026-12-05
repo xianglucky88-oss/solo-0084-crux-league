@@ -3,7 +3,17 @@ import { competitors } from './turns.js';
 import { effort } from './path-summary.js';
 
 export function attemptRows(marks) {
-  return marks.map(mark => ({ ...mark, wallName: walls.find(wall => wall.id === mark.wall).name,
-    athleteName: competitors[mark.athlete], effort: effort(walls.find(wall => wall.id === mark.wall), mark.path),
-    result: mark.top ? '登顶' : mark.zone ? '已取区点' : '未取点' }));
+  return marks.map(mark => {
+    const wall = walls.find(item => item.id === mark.wall);
+    const totalEffort = typeof mark.effort === 'number'
+      ? mark.effort
+      : effort(wall, mark.path);
+    let result;
+    if (mark.top) result = mark.rules === 'two-hand' ? '双手并握登顶' : '登顶';
+    else if (mark.zone) result = mark.rules === 'two-hand' ? '已确认区点' : '已取区点';
+    else if (mark.oneHandTop) result = '单手触顶后下墙';
+    else result = '未取点';
+    return { ...mark, wallName: wall.name, athleteName: competitors[mark.athlete],
+      effort: totalEffort, result };
+  });
 }
