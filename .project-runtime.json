@@ -47,6 +47,26 @@
     {
       "workflow_id": "finish",
       "command": "npm run demo -- finish"
+    },
+    {
+      "workflow_id": "viewlines",
+      "command": "npm run demo -- viewlines"
+    },
+    {
+      "workflow_id": "viewfork",
+      "command": "npm run demo -- viewfork"
+    },
+    {
+      "workflow_id": "viewdoublerest",
+      "command": "npm run demo -- viewdoublerest"
+    },
+    {
+      "workflow_id": "viewlock",
+      "command": "npm run demo -- viewlock"
+    },
+    {
+      "workflow_id": "viewfull",
+      "command": "npm run demo -- viewfull"
     }
   ]
 }

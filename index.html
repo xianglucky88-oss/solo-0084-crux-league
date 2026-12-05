@@ -1,7 +1,26 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>岩点赛</title><link rel="stylesheet" href="style.css"><main>
-<header><h1>岩点赛</h1><p>双人同屏。轮流选岩点，管理握力，争取登顶和区点。</p></header>
+<header><h1>岩点赛</h1><p>双人同屏。轮流选岩点，管理握力，争取登顶和区点。</p>
+<div class="controls" id="mode-switch"><button id="mode-classic" type="button" aria-current="true">原模式</button><button id="mode-view" type="button" aria-current="false">双人观线赛</button></div></header>
+
+<section id="classic-stage">
 <div class="arena"><section class="rock panel"><h2 id="turn"></h2><p id="brief"></p><div id="wall"></div></section>
 <aside class="panel"><h2>本次攀登</h2><label>握力 <meter id="stamina" min="0" max="12"></meter> <span id="stamina-label"></span></label><div class="controls" id="moves"></div><div class="controls"><button id="rest">休息</button><button id="drop">下墙交分</button></div><p id="notice" role="status"></p>
 <h2>实时比分</h2><table><thead><tr><th>名次</th><th>选手</th><th>顶</th><th>区</th><th>顶尝</th><th>区尝</th></tr></thead><tbody id="scores"></tbody></table><h2>尝试记录</h2><ol id="attempts"></ol></aside></div>
 <div class="controls files"><button id="replay">开启复盘</button><label id="replay-controls" hidden>已回放动作 <input id="replay-step" type="range" min="0"> <output id="replay-count"></output></label><button id="reset">重新开赛</button><button id="save">下载记录</button><label>加载记录 <input id="load" type="file" accept=".json"></label></div>
+</section>
+
+<section id="view-stage" hidden>
+<div class="arena"><section class="rock panel"><h2 id="view-caption"></h2><p id="view-lines-note"></p><div id="view-wall"></div>
+<div id="view-replay" class="panel" hidden><h3>公开复盘</h3><div id="view-replay-wall"></div><div id="view-replay-body"></div><label>已核对动作 <input id="view-replay-step" type="range" min="0"> <output id="view-replay-count"></output></label><div class="controls"><button id="view-replay-close" type="button">关闭复盘</button></div></div>
+</section>
+<aside class="panel">
+<div id="view-view-controls"><p>两名选手依次各看一次同一份标线。</p><button id="view-begin-plan" type="button">收起标线，开始填报</button></div>
+<div id="view-plan-controls" hidden><h2>填报走法（无可达提示/消耗/试走）</h2><div class="controls" id="view-moves"></div><div class="controls"><button id="view-add-rest" type="button">加入休息</button><button id="view-add-drop" type="button">加入下墙交分</button><button id="view-undo" type="button">撤销上一步</button><button id="view-lock" type="button">锁定走法</button></div></div>
+<div id="view-handoff-controls" hidden><h2>交接暂停</h2><p>第一人已交卷离场。请保存本场暂停的比赛，恢复后第一份走法仍锁定，第二人不会提前看到。</p><button id="view-resume" type="button">恢复并请第二人观线</button></div>
+<div id="view-review-controls" hidden><h2>公开核对</h2><p>两人均已锁定，可在下方逐场逐步核对，再进入下一壁。</p><button id="view-advance" type="button">进入下一壁</button></div>
+<div id="view-plan-editor" hidden><h3>已排动作</h3><p id="view-position"></p><ol id="view-plan-list"></ol></div><p id="notice-view" role="status"></p>
+<div id="view-public" hidden><h2>公开成绩（两人锁定后）</h2><table><thead><tr><th>名次</th><th>选手</th><th>顶</th><th>区</th><th>顶尝</th><th>区尝</th></tr></thead><tbody id="view-scores"></tbody></table><h2>逐场核对</h2><div id="view-rounds"></div></div>
+</aside></div>
+<div class="controls files"><button id="reset" type="button">重新开赛</button><button id="save">下载记录</button><label>加载记录 <input id="load" type="file" accept=".json"></label></div>
+</section>
 </main><script type="module" src="ui/app.js"></script></html>

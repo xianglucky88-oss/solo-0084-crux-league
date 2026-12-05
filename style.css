@@ -29,5 +29,10 @@ th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
 #wall circle { cursor: pointer; }
 #moves, .files, #attempts { margin-top: 1rem; }
 #attempts { max-height: 13rem; overflow: auto; padding-left: 1.55rem; }
+#mode-switch { margin: 1rem 0; }
+#view-plan-list { padding-left: 1.55rem; }
+#view-rounds > div { border-bottom: 1px solid var(--line); padding: .6rem 0; }
+#view-replay { margin-top: 1rem; }
+#view-replay-wall svg { width: 100%; display: block; }
 @media (max-width: 760px) { .arena { grid-template-columns: 1fr; } }
 [hidden] { display: none !important; }

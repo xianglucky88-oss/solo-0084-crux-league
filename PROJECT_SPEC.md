@@ -24,6 +24,12 @@
 | 排行榜 | 两人提交不同结果后查看排名 | 登顶更多的选手领先 | 顶区成绩相同时按尝试成本比较 | `npm run demo -- ranking` |
 | 赛况与复盘 | 下载记录并重新导入或开启逐步复盘 | 导入还原当前状态且复盘可停在第一步 | 拒绝不支持的记录格式 | `npm run demo -- records` |
 | 赛末状态 | 两人完成所有尝试后打开榜单 | 赛事结束并保留最终排名 | 拒绝终场后的动作 | `npm run demo -- finish` |
+| 观线标线 | 在观线赛查看蕨脊本场标线 | 七条允许连线，新增 P7 的连线不标、右线保留 | 未标连线在锁定后被判违规 | `npm run demo -- viewlines` |
+| 分叉墙裁定 | 第一人抓未标线的 P7，第二人合法休息后登顶 | 第一人保留区点停在 P4，第二人登顶入榜 | 违规后余下动作不计 | `npm run demo -- viewfork` |
+| 交接保存恢复 | 第一人交卷后下载并恢复，再锁定第二份 | 恢复后第一份仍锁定，第二人看不到第一人信息 | 不能要求第一人回来重交 | `npm run demo -- viewfork` |
+| 重复休息 | 第一人在区点连续休息两次 | 第二次休息处终止，区点保留 | 同一岩点不能重复休息 | `npm run demo -- viewdoublerest` |
+| 锁定与用尽 | 锁定后改走法被拒；走法自然用尽 | 按已取得成绩结算 | 锁定后不能补看标线 | `npm run demo -- viewlock` |
+| 观线整场 | 三面墙各两人交卷 | 终场并保留六份成绩，记录可往返恢复 | 拒绝不支持的记录格式 | `npm run demo -- viewfull` |
 
 ## 源码职责
 
@@ -41,6 +47,10 @@
 | 排行榜 | `domain/ranking.js`、`domain/tally.js`、`domain/marks.js`、`ui/score-table.js` |
 | 赛况与复盘 | `domain/record.js`、`domain/replay.js`、`domain/replay-frame.js`、`ui/record-files.js` |
 | 赛末状态 | `domain/turns.js`、`domain/match.js`、`domain/in-play.js`、`domain/ranking.js` |
+| 观线赛标线 | `domain/route-lines.js`、`domain/route-map.js`、`domain/walls.js`、`ui/wall-map.js` |
+| 观线赛填报 | `domain/view-plan.js`、`domain/view-match.js`、`ui/plan-buttons.js`、`ui/view-app.js` |
+| 观线赛裁定 | `domain/view-judge.js`、`domain/movement.js`、`domain/load.js`、`domain/recovery.js` |
+| 观线赛交接与公开 | `domain/view-match.js`、`domain/view-record.js`、`domain/marks.js`、`domain/ranking.js`、`ui/view-results.js` |
 
 ## 验证范围
 
