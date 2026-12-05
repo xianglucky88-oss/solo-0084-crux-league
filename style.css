@@ -29,5 +29,9 @@ th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
 #wall circle { cursor: pointer; }
 #moves, .files, #attempts { margin-top: 1rem; }
 #attempts { max-height: 13rem; overflow: auto; padding-left: 1.55rem; }
+#planner-slot { margin-top: 1rem; }
+#wear ul, #wear ol { margin: .4rem 0; padding-left: 1.4rem; }
+#wear li { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .3rem 0; }
+#planner-slot ol ol { font-size: .92rem; color: #e7d9c5; }
 @media (max-width: 760px) { .arena { grid-template-columns: 1fr; } }
 [hidden] { display: none !important; }

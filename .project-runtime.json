@@ -47,6 +47,22 @@
     {
       "workflow_id": "finish",
       "command": "npm run demo -- finish"
+    },
+    {
+      "workflow_id": "wear",
+      "command": "npm run demo -- wear"
+    },
+    {
+      "workflow_id": "fern",
+      "command": "npm run demo -- fern"
+    },
+    {
+      "workflow_id": "brushing",
+      "command": "npm run demo -- brushing"
+    },
+    {
+      "workflow_id": "legacy",
+      "command": "npm run demo -- legacy"
     }
   ]
 }

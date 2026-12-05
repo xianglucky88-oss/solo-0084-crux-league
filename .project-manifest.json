@@ -180,6 +180,78 @@
         "in-play",
         "ranking"
       ]
+    },
+    {
+      "id": "wear",
+      "name": "岩点磨损",
+      "entry": "ui/app.js",
+      "steps": [
+        "连续出场中重复抓同一岩点",
+        "达门槛后加收额外握力，抓点选项显示当时耗力"
+      ],
+      "success": "门槛那次按原耗力、之后加收，休息与失败不累计",
+      "failure": "换人不归零、不同墙面各自计数",
+      "verification": "npm run demo -- wear",
+      "module_ids": [
+        "wear",
+        "load",
+        "movement",
+        "move-buttons"
+      ]
+    },
+    {
+      "id": "fern",
+      "name": "清刷规划",
+      "entry": "ui/app.js",
+      "steps": [
+        "按蕨脊四次出场试攀动作生成刷洗安排",
+        "推荐第四次前刷区点，预计三次登顶"
+      ],
+      "success": "推荐间隙 3 刷 P4，三次登顶",
+      "failure": "登顶相同则少刷优先，再按间隙与编号择先",
+      "verification": "npm run demo -- fern",
+      "module_ids": [
+        "planner",
+        "trial",
+        "scenarios",
+        "trial-planner"
+      ]
+    },
+    {
+      "id": "brushing",
+      "name": "间隙清刷",
+      "entry": "ui/app.js",
+      "steps": [
+        "出场间隙清刷允许的岩点",
+        "该点计数清零并留下记录，复盘两侧可核对"
+      ],
+      "success": "清刷清零且全场只刷一次",
+      "failure": "无窗口、超上限、间隙已过均拒绝",
+      "verification": "npm run demo -- brushing",
+      "module_ids": [
+        "brush-policy",
+        "match",
+        "in-play",
+        "wear-panel"
+      ]
+    },
+    {
+      "id": "legacy",
+      "name": "旧赛况兼容",
+      "entry": "ui/app.js",
+      "steps": [
+        "载入 crux-league-1 旧记录",
+        "按原规则读回，无磨损无清刷"
+      ],
+      "success": "旧记录照常还原",
+      "failure": "旧记录拒绝清刷动作",
+      "verification": "npm run demo -- legacy",
+      "module_ids": [
+        "record",
+        "replay",
+        "load",
+        "marks"
+      ]
     }
   ],
   "modules": [
@@ -302,6 +374,34 @@
     {
       "id": "wall-map",
       "path": "ui/wall-map.js"
+    },
+    {
+      "id": "wear",
+      "path": "domain/wear.js"
+    },
+    {
+      "id": "brush-policy",
+      "path": "domain/brush-policy.js"
+    },
+    {
+      "id": "trial",
+      "path": "domain/trial.js"
+    },
+    {
+      "id": "planner",
+      "path": "domain/planner.js"
+    },
+    {
+      "id": "scenarios",
+      "path": "domain/scenarios/fern-trial.js"
+    },
+    {
+      "id": "wear-panel",
+      "path": "ui/wear-panel.js"
+    },
+    {
+      "id": "trial-planner",
+      "path": "ui/trial-planner.js"
     }
   ],
   "complexity": {
@@ -315,7 +415,11 @@
       "登顶结算",
       "排行榜",
       "赛况与复盘",
-      "赛末状态"
+      "赛末状态",
+      "岩点磨损",
+      "清刷规划",
+      "间隙清刷",
+      "旧赛况兼容"
     ]
   }
 }

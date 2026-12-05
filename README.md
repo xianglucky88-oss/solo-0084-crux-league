@@ -19,4 +19,6 @@ npm start
 
 ## 验证
 
-`npm run demo` 运行内置素材的十项业务演示并打印结果。`npm run demo -- schedule` 只执行一项。专用测试套件留待后续开发。更多业务规则见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+`npm run demo` 运行内置素材的十四项业务演示并打印结果。`npm run demo -- schedule` 只执行一项。专用测试套件留待后续开发。更多业务规则见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+
+新增的磨损与清刷演示：`wear`（磨损计数与门槛加收）、`fern`（蕨脊四次出场的清刷规划，预计三次登顶）、`brushing`（间隙清刷、全场次数上限与复盘核对）、`legacy`（旧格式赛况按原规则读回）。
