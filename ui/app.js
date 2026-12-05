@@ -11,6 +11,7 @@ import { showAttempts } from './attempt-history.js';
 import { attachRecordFiles } from './record-files.js';
 import { bindReplay } from './replay-panel.js';
 import { gripMeter } from './grip-meter.js';
+import { initStudio } from './studio.js';
 
 let match = openMatch();
 const replayPanel = bindReplay(draw);
@@ -46,3 +47,4 @@ byId('drop').onclick = () => act({ kind: 'drop' });
 byId('reset').onclick = () => { match = openMatch(); replayPanel.close(); draw(); notice('新比赛已开始。'); };
 attachRecordFiles(() => match, restored => { match = restored; replayPanel.close(); draw(); notice('比赛记录已恢复。'); });
 draw();
+initStudio();

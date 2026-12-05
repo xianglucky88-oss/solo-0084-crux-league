@@ -4,7 +4,8 @@ import { capacity } from './load.js';
 export function restGain(wall, attempt) {
   const point = hold(wall, attempt.at);
   if (attempt.state !== 'climbing' || point.grip !== 'jug' || point.role === 'start' || attempt.rested.includes(point.id)) return 0;
-  return Math.min(capacity - attempt.stamina, 3 - wall.overhang);
+  const cap = Number.isInteger(attempt.maxStamina) ? attempt.maxStamina : capacity;
+  return Math.min(cap - attempt.stamina, 3 - wall.overhang);
 }
 
 export function rest(wall, attempt) {

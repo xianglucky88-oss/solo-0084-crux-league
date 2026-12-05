@@ -47,6 +47,10 @@
     {
       "workflow_id": "finish",
       "command": "npm run demo -- finish"
+    },
+    {
+      "workflow_id": "publish",
+      "command": "npm run demo -- publish"
     }
   ]
 }

@@ -1,7 +1,99 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>岩点赛</title><link rel="stylesheet" href="style.css"><main>
-<header><h1>岩点赛</h1><p>双人同屏。轮流选岩点，管理握力，争取登顶和区点。</p></header>
-<div class="arena"><section class="rock panel"><h2 id="turn"></h2><p id="brief"></p><div id="wall"></div></section>
-<aside class="panel"><h2>本次攀登</h2><label>握力 <meter id="stamina" min="0" max="12"></meter> <span id="stamina-label"></span></label><div class="controls" id="moves"></div><div class="controls"><button id="rest">休息</button><button id="drop">下墙交分</button></div><p id="notice" role="status"></p>
-<h2>实时比分</h2><table><thead><tr><th>名次</th><th>选手</th><th>顶</th><th>区</th><th>顶尝</th><th>区尝</th></tr></thead><tbody id="scores"></tbody></table><h2>尝试记录</h2><ol id="attempts"></ol></aside></div>
-<div class="controls files"><button id="replay">开启复盘</button><label id="replay-controls" hidden>已回放动作 <input id="replay-step" type="range" min="0"> <output id="replay-count"></output></label><button id="reset">重新开赛</button><button id="save">下载记录</button><label>加载记录 <input id="load" type="file" accept=".json"></label></div>
-</main><script type="module" src="ui/app.js"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岩点赛 · 双人比赛与布线台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>岩点赛</h1>
+  <p>双人同屏轮流比赛；或进入布线台移动岩点、换抓姿、设坡度，发布前核对最低起攀握力与一条可照着走完的路线。</p>
+</header>
+<nav class="mode-tabs" role="tablist" aria-label="功能模式">
+  <button id="tab-match" class="mode-tab mode-tab-active" type="button" role="tab" aria-current="true">双人比赛</button>
+  <button id="tab-studio" class="mode-tab" type="button" role="tab" aria-current="false">布线台 · 发布检查</button>
+</nav>
+
+<div id="match-mode">
+  <div class="arena">
+    <section class="rock panel">
+      <h2 id="turn"></h2>
+      <p id="brief"></p>
+      <div id="wall"></div>
+    </section>
+    <aside class="panel">
+      <h2>本次攀登</h2>
+      <label>握力 <meter id="stamina" min="0" max="12"></meter> <span id="stamina-label"></span></label>
+      <div class="controls" id="moves"></div>
+      <div class="controls"><button id="rest">休息</button><button id="drop">下墙交分</button></div>
+      <p id="notice" role="status"></p>
+      <h2>实时比分</h2>
+      <table>
+        <thead><tr><th>名次</th><th>选手</th><th>顶</th><th>区</th><th>顶尝</th><th>区尝</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+      <h2>尝试记录</h2>
+      <ol id="attempts"></ol>
+    </aside>
+  </div>
+  <div class="controls files">
+    <button id="replay">开启复盘</button>
+    <label id="replay-controls" hidden>已回放动作 <input id="replay-step" type="range" min="0"> <output id="replay-count"></output></label>
+    <button id="reset">重新开赛</button>
+    <button id="save">下载记录</button>
+    <label>加载记录 <input id="load" type="file" accept=".json"></label>
+  </div>
+</div>
+
+<section id="studio-mode" class="studio" hidden>
+  <div class="studio-bar panel controls">
+    <label class="sample-label">练习墙样本
+      <select id="studio-sample" aria-label="选择练习墙样本"></select>
+    </label>
+    <button id="studio-reset-sample" type="button">恢复样本布局</button>
+    <span id="studio-dirty" class="studio-dirty">未发布</span>
+  </div>
+  <div class="studio-grid">
+    <section class="rock panel studio-rock">
+      <h2 id="studio-title">布线练习墙</h2>
+      <p class="studio-hint">点击岩点选中；在岩点上按住拖动可移动（松手提交），也可用右侧坐标输入和方向按钮。虚线是现行规则下的合法向上连边（必须向上且距离 ≤ 3.25）。</p>
+      <div id="studio-wall"></div>
+    </section>
+    <aside class="panel studio-side">
+      <h2>布线编辑</h2>
+      <div id="studio-selected" class="studio-selected"></div>
+      <p class="field-label">坡度（岩壁倾斜，影响休息回复与部分耗力）</p>
+      <div id="studio-slopes" class="seg-row"></div>
+      <div class="controls studio-actions">
+        <button id="studio-check" type="button">发布检查</button>
+        <button id="studio-publish" type="button" class="primary">发布线路</button>
+      </div>
+      <p id="studio-publish-status" class="publish-status"></p>
+      <div id="studio-report" class="report"></div>
+
+      <h2>选手试攀</h2>
+      <label class="grip-label">起攀握力
+        <input id="studio-grip" type="number" min="1" max="12" step="1" value="9"> / 12 格
+        <meter id="studio-stamina" min="0" max="12" value="9"></meter>
+        <span id="studio-stamina-label"></span>
+      </label>
+      <div class="controls" id="studio-moves"></div>
+      <div class="controls studio-trial-buttons">
+        <button id="studio-rest" type="button">休息</button>
+        <button id="studio-step-route" type="button">走建议路线下一步</button>
+        <button id="studio-auto" type="button">按路线自动走完</button>
+        <button id="studio-trial-reset" type="button">开始/重置试攀</button>
+        <button id="studio-trial-exit" type="button">回到布线</button>
+      </div>
+      <p id="studio-notice" role="status"></p>
+      <ol id="studio-trace" class="studio-trace"></ol>
+    </aside>
+  </div>
+</section>
+</main>
+<script type="module" src="ui/app.js"></script>
+</body>
+</html>

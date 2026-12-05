@@ -180,6 +180,31 @@
         "in-play",
         "ranking"
       ]
+    },
+    {
+      "id": "publish",
+      "name": "布线发布检查",
+      "entry": "ui/studio.js",
+      "steps": [
+        "在分叉练习墙移动岩点、换抓姿、设置坡度",
+        "按向上够点、动作耗力、休息点单次恢复规则求最低起攀握力与路线",
+        "最少动作路线耗尽握力，绕经休息点可登顶",
+        "把休息点换成不可休息抓姿后发布结论翻转",
+        "上限握力不通时保留编辑并区分够不到/抓不住",
+        "检查路线经实玩引擎重放不得出现负握力"
+      ],
+      "success": "分叉墙最低起攀握力 9 经 P6 休息绕道路线登顶；P6 改薄边后上限 12 不可发布并给出分类诊断",
+      "failure": "检查路线与试攀引擎不一致，或诊断不能区分两类阻断",
+      "verification": "npm run demo -- publish",
+      "module_ids": [
+        "publish",
+        "studio",
+        "studio-wall",
+        "movement",
+        "recovery",
+        "load",
+        "reach"
+      ]
     }
   ],
   "modules": [
@@ -302,6 +327,22 @@
     {
       "id": "wall-map",
       "path": "ui/wall-map.js"
+    },
+    {
+      "id": "publish",
+      "path": "domain/publish.js"
+    },
+    {
+      "id": "studio",
+      "path": "domain/studio.js"
+    },
+    {
+      "id": "studio-wall",
+      "path": "ui/studio-wall.js"
+    },
+    {
+      "id": "studio-ui",
+      "path": "ui/studio.js"
     }
   ],
   "complexity": {
@@ -315,7 +356,10 @@
       "登顶结算",
       "排行榜",
       "赛况与复盘",
-      "赛末状态"
+      "赛末状态",
+      "布线编辑",
+      "发布检查与最低起攀握力",
+      "可达性诊断"
     ]
   }
 }
