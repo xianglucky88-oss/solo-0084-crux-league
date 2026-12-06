@@ -1,6 +1,12 @@
 export function recordMark(turn, attempt) {
-  return { wall: turn.wall.id, athlete: turn.athlete, number: attempt.number,
+  const mark = { wall: turn.wall.id, athlete: turn.athlete, number: attempt.number,
     top: attempt.state === 'topped', zone: attempt.zone, path: [...attempt.path], stamina: attempt.stamina };
+  if (Number.isInteger(attempt.beat)) {
+    mark.beat = attempt.beat;
+    mark.effort = attempt.effort;
+    mark.moves = attempt.moves.map(move => ({ ...move }));
+  }
+  return mark;
 }
 
 export function marksFor(entries, athlete, wall) {

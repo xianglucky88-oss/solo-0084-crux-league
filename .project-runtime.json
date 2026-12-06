@@ -47,6 +47,30 @@
     {
       "workflow_id": "finish",
       "command": "npm run demo -- finish"
+    },
+    {
+      "workflow_id": "rotate-grab",
+      "command": "npm run demo -- rotateGrab"
+    },
+    {
+      "workflow_id": "rotate-window",
+      "command": "npm run demo -- rotateWindow"
+    },
+    {
+      "workflow_id": "rotate-wait",
+      "command": "npm run demo -- rotateZoneRetract"
+    },
+    {
+      "workflow_id": "rotate-top",
+      "command": "npm run demo -- rotateTop"
+    },
+    {
+      "workflow_id": "rotate-rest",
+      "command": "npm run demo -- rotateRest"
+    },
+    {
+      "workflow_id": "rotate-record",
+      "command": "npm run demo -- rotateRecord"
     }
   ]
 }

@@ -10,7 +10,7 @@ export function attachRecordFiles(current, replace) {
     const file = input.files[0];
     input.value = '';
     if (!file) return;
-    if (file.size > 32000) throw new Error('记录文件太大。');
+    if (file.size > 64000) throw new Error('记录文件太大。');
     replace(restore(await file.text()));
   });
 }

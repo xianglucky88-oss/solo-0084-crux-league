@@ -180,6 +180,115 @@
         "in-play",
         "ranking"
       ]
+    },
+    {
+      "id": "rotate-grab",
+      "name": "轮转换抓",
+      "entry": "ui/app.js",
+      "steps": [
+        "第三面墙第一拍抓移动中的区点",
+        "区点移位后仍可抓，按最低耗力扣 1"
+      ],
+      "success": "区点移位后仍可抓，按最低耗力扣 1",
+      "failure": "接触时刻不在窗口内时不可抓",
+      "verification": "npm run demo -- rotateGrab",
+      "module_ids": [
+        "timing",
+        "walls",
+        "movement",
+        "load",
+        "wall-map"
+      ]
+    },
+    {
+      "id": "rotate-window",
+      "name": "接触窗口",
+      "entry": "ui/app.js",
+      "steps": [
+        "把区点窗口只留第 48 到 49 时刻",
+        "仍可抓住，改扣 2 点握力"
+      ],
+      "success": "仍可抓住，改扣 2 点握力",
+      "failure": "窗口外时刻被拒绝",
+      "verification": "npm run demo -- rotateWindow",
+      "module_ids": [
+        "timing",
+        "movement",
+        "attempt",
+        "match"
+      ]
+    },
+    {
+      "id": "rotate-wait",
+      "name": "原地等一拍",
+      "entry": "ui/app.js",
+      "steps": [
+        "第一拍抓区后区点收回时选择等一拍",
+        "按已取区点坠落结算"
+      ],
+      "success": "按已取区点坠落结算",
+      "failure": "末拍后不能再动",
+      "verification": "npm run demo -- rotateZoneRetract",
+      "module_ids": [
+        "movement",
+        "marks",
+        "match",
+        "app"
+      ]
+    },
+    {
+      "id": "rotate-top",
+      "name": "末拍登顶",
+      "entry": "ui/app.js",
+      "steps": [
+        "第二拍拍末抓好顶点",
+        "先记登顶再结束尝试"
+      ],
+      "success": "先记登顶再结束尝试",
+      "failure": "非末拍顶点不可抓",
+      "verification": "npm run demo -- rotateTop",
+      "module_ids": [
+        "timing",
+        "movement",
+        "marks",
+        "turns"
+      ]
+    },
+    {
+      "id": "rotate-rest",
+      "name": "轮转恢复",
+      "entry": "ui/app.js",
+      "steps": [
+        "在拍位收回的抓点点击休息",
+        "拒绝恢复且不推进拍位"
+      ],
+      "success": "拒绝恢复且不推进拍位",
+      "failure": "同一岩点每次尝试只能休息一次",
+      "verification": "npm run demo -- rotateRest",
+      "module_ids": [
+        "timing",
+        "recovery",
+        "attempt",
+        "match"
+      ]
+    },
+    {
+      "id": "rotate-record",
+      "name": "轮转记录",
+      "entry": "ui/app.js",
+      "steps": [
+        "第一拍抓区后存档，改动墙面再恢复",
+        "原场分别复验坠落与登顶，保留接触时刻与拍位"
+      ],
+      "success": "原场分别复验坠落与登顶，保留接触时刻与拍位",
+      "failure": "不支持的记录格式被拒绝",
+      "verification": "npm run demo -- rotateRecord",
+      "module_ids": [
+        "walls",
+        "record",
+        "replay",
+        "replay-frame"
+      ]
     }
   ],
   "modules": [
@@ -302,6 +411,10 @@
     {
       "id": "wall-map",
       "path": "ui/wall-map.js"
+    },
+    {
+      "id": "timing",
+      "path": "domain/timing.js"
     }
   ],
   "complexity": {

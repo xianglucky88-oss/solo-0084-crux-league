@@ -2,7 +2,6 @@ import { byId } from './dom.js';
 import { notice, reportFailure } from './notice.js';
 import { openMatch, play } from '../domain/match.js';
 import { currentView } from '../domain/in-play.js';
-import { replayFrame } from '../domain/replay-frame.js';
 import { standings } from '../domain/ranking.js';
 import { wallMap } from './wall-map.js';
 import { showMoves } from './move-buttons.js';
@@ -26,10 +25,12 @@ function draw() {
   gripMeter(attempt);
   byId('rest').disabled = watching || !view.recovery;
   byId('drop').disabled = watching || !attempt;
+  byId('wait').hidden = !view.allowWait;
+  byId('wait').disabled = watching || !view.allowWait;
   wallMap(byId('wall'), view.wall, attempt, watching ? [] : view.choices, move);
   showMoves(byId('moves'), watching ? [] : view.choices ?? [], attempt?.stamina ?? 0, move);
-  showScores(byId('scores'), standings(shown.marks));
-  showAttempts(byId('attempts'), shown.marks);
+  showScores(byId('scores'), standings(shown.marks, shown.walls));
+  showAttempts(byId('attempts'), shown.marks, shown.walls);
   replayPanel.refresh(match);
 }
 
@@ -42,6 +43,7 @@ function act(action) {
 }
 
 byId('rest').onclick = () => act({ kind: 'rest' });
+byId('wait').onclick = () => act({ kind: 'wait' });
 byId('drop').onclick = () => act({ kind: 'drop' });
 byId('reset').onclick = () => { match = openMatch(); replayPanel.close(); draw(); notice('新比赛已开始。'); };
 attachRecordFiles(() => match, restored => { match = restored; replayPanel.close(); draw(); notice('比赛记录已恢复。'); });
